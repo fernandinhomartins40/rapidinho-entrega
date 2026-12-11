@@ -138,21 +138,29 @@ compose --profile ferramentas run --rm -T \
 }
 
 echo "==> Subindo aplicação"
-compose up -d --remove-orphans
+# Com `depends_on: service_healthy`, um web ou admin que não fica saudável faz
+# o próprio `up` devolver erro ("dependency failed to start"). Com `set -e` o
+# script saía aqui, sem voltar para a release anterior.
+SUBIU=1
+compose up -d --remove-orphans || SUBIU=0
 
-echo "==> Verificando saúde na porta $DEPLOY_PORT"
 SAUDAVEL=0
-for tentativa in $(seq 1 30); do
-  if saude_ok; then
-    echo "    Aplicação respondendo (tentativa $tentativa)"
-    SAUDAVEL=1
-    break
-  fi
-  sleep "${ESPERA_SAUDE:-4}"
-done
+if [ "$SUBIU" -eq 1 ]; then
+  echo "==> Verificando saúde na porta $DEPLOY_PORT"
+  for tentativa in $(seq 1 30); do
+    if saude_ok; then
+      echo "    Aplicação respondendo (tentativa $tentativa)"
+      SAUDAVEL=1
+      break
+    fi
+    sleep "${ESPERA_SAUDE:-4}"
+  done
+else
+  echo "O compose não conseguiu subir a release $RELEASE_TAG." >&2
+fi
 
 if [ "$SAUDAVEL" -ne 1 ]; then
-  echo "A aplicação não respondeu em 120s. Logs recentes:" >&2
+  echo "A aplicação não ficou de pé. Logs recentes:" >&2
   compose ps >&2 || true
   compose logs --tail=80 nginx web admin >&2 || true
   reverter_para_anterior

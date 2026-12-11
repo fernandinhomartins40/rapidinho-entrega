@@ -11,7 +11,8 @@ SCRIPT="$(cd "$(dirname "$0")/.." && pwd)/remote-deploy.sh"
 FALHAS=0
 
 preparar() {
-  # $1 = tags saudáveis (separadas por espaço); $2 = "sim" se já há release no ar
+  # $1 = tags saudáveis (separadas por espaço); $2 = "sim" se já há release no ar;
+  # $3 = tags cujo "up" falha, como quando um serviço fica unhealthy (opcional)
   BASE="$(mktemp -d)"
   APP_ROOT="$BASE/app"
   mkdir -p "$APP_ROOT/releases/nova" "$BASE/bin"
@@ -23,12 +24,17 @@ preparar() {
     printf 'antiga' > "$BASE/no-ar"
   fi
   printf '%s' "$1" > "$BASE/saudaveis"
+  printf '%s' "${3:-}" > "$BASE/falha-up"
 
   cat > "$BASE/bin/docker" <<STUB
 #!/usr/bin/env bash
 echo "\$(basename "\$PWD")|\${RELEASE_TAG:-}|\$*" >> "$BASE/chamadas"
 case "\$*" in
-  *" up -d --remove-orphans"*) printf '%s' "\${RELEASE_TAG:-}" > "$BASE/no-ar" ;;
+  *" up -d --remove-orphans"*)
+    printf '%s' "\${RELEASE_TAG:-}" > "$BASE/no-ar"
+    for tag in \$(cat "$BASE/falha-up"); do
+      [ "\$tag" = "\${RELEASE_TAG:-}" ] && { echo "dependency failed to start" >&2; exit 1; }
+    done ;;
 esac
 exit 0
 STUB
@@ -89,6 +95,13 @@ preparar "" nao; rodar
 conferir "primeiro deploy falha" "$([ "$STATUS" -ne 0 ]; echo $?)"
 conferir "diz que não há anterior" "$(grep -q 'Não há release anterior' "$BASE/saida"; echo $?)"
 conferir "current não é criado" "$([ ! -e "$APP_ROOT/current" ]; echo $?)"
+
+# 5. O próprio up da nova falha (serviço unhealthy): a anterior volta do mesmo jeito.
+preparar "antiga" sim "nova"; rodar
+conferir "up falha: deploy falha" "$([ "$STATUS" -ne 0 ]; echo $?)"
+conferir "up falha: a release anterior volta ao ar" "$([ "$(cat "$BASE/no-ar")" = "antiga" ]; echo $?)"
+conferir "up falha: o log diz que a anterior voltou" "$(grep -q 'a anterior (antiga) voltou ao ar' "$BASE/saida"; echo $?)"
+conferir "up falha: current continua na anterior" "$([ "$(readlink -f "$APP_ROOT/current")" = "$APP_ROOT/releases/antiga" ]; echo $?)"
 
 if [ "$FALHAS" -gt 0 ]; then
   echo "$FALHAS verificação(ões) falharam."
