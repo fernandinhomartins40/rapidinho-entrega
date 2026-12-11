@@ -504,13 +504,14 @@ jobs:
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
           SMS_GATEWAY_NUMBER: ${{ secrets.SMS_GATEWAY_NUMBER }}
           SMSDEV_API_KEY: ${{ secrets.SMSDEV_API_KEY }}
+          FUSE_ADMIN_KEY: ${{ secrets.FUSE_ADMIN_KEY }}
         run: |
           RELEASE_DIR="$APP_ROOT/releases/${{ steps.release.outputs.version }}"
           # Os segredos vão pelo stdin, escapados com %q, e não na linha de
           # comando do ssh: lá eles apareceriam no `ps` da VPS (compartilhada
           # com outros projetos) e uma aspa no valor quebraria o comando.
           {
-            for nome in SUPER_ADMIN_PHONE SENTRY_DSN SMS_GATEWAY_NUMBER SMSDEV_API_KEY; do
+            for nome in SUPER_ADMIN_PHONE SENTRY_DSN SMS_GATEWAY_NUMBER SMSDEV_API_KEY FUSE_ADMIN_KEY; do
               printf 'export %s=%q\n' "$nome" "${!nome}"
             done
           } | sshpass -e ssh $SSH_OPTS "$VPS_USER@$VPS_HOST" \

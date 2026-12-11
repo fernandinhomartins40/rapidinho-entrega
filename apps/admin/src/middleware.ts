@@ -11,7 +11,7 @@ import { gerarNonce, montarCsp } from '@rapidinho/shared/security';
  * usuário à tela de login com o destino guardado.
  */
 
-const PUBLIC_PATHS = ['/entrar', '/cadastro', '/api/auth', '/api/health'];
+const PUBLIC_PATHS = ['/entrar', '/cadastro', '/api/auth', '/api/health', '/api/fuse-admin'];
 
 /**
  * Aplica a CSP na resposta e na requisição.

@@ -177,6 +177,11 @@ if [ -n "${SENTRY_DSN:-}" ]; then
   gravar_env "SENTRY_DSN" "$SENTRY_DSN"
 fi
 
+# Chave do conector do super painel (Fuse Control). Sem ela o conector responde 404.
+if [ -n "${FUSE_ADMIN_KEY:-}" ]; then
+  gravar_env "FUSE_ADMIN_KEY" "$FUSE_ADMIN_KEY"
+fi
+
 chmod 600 "$ENV_FILE"
 
 echo "Ambiente pronto. DEPLOY_PORT=$(ler_env "DEPLOY_PORT")"
