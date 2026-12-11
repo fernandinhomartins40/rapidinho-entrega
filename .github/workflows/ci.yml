@@ -93,6 +93,9 @@ jobs:
       - name: Testes de unidade
         run: pnpm test
 
+      - name: Rollback automático do deploy (script da VPS com docker e curl simulados)
+        run: bash .github/scripts/testes/remote-deploy.test.sh
+
       - name: Seed (valida que a carga inicial continua funcionando)
         run: pnpm db:seed
 

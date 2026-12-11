@@ -40,6 +40,8 @@ O deploy ocorre automaticamente em push para `main` ou pode ser iniciado em `Act
 
 ## Rollback
 
+O deploy volta sozinho para a release anterior quando a nova sobe e não responde em `/api/health` dentro de 120 segundos: o `remote-deploy.sh` recoloca no ar a release para onde `current` apontava, com a tag gravada em `RELEASE_TAG` no `.env`, e o workflow termina com erro dizendo qual versão ficou no ar. O comportamento é testado no CI por `.github/scripts/testes/remote-deploy.test.sh`.
+
 As cinco releases mais recentes são mantidas em `/opt/rapidinho/releases`. Para voltar à release anterior, aponte `current` para o diretório desejado, atualize `RELEASE_TAG` em `/opt/rapidinho/.env` para o SHA dessa release e então execute:
 
 ```bash

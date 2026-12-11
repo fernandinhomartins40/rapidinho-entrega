@@ -77,6 +77,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      - name: Rollback automático do deploy (script da VPS com docker e curl simulados)
+        run: bash .github/scripts/testes/remote-deploy.test.sh
       - run: pnpm db:seed
       - name: Lojas abertas 24h (o e2e não pode depender da hora do runner)
         run: pnpm db:seed:e2e

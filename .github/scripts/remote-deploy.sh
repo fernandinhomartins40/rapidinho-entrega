@@ -4,7 +4,8 @@
 #
 # Recebe por ambiente: APP_ROOT, RELEASE e (opcional) DEPLOY_PORT.
 # Sobe a release nova, aplica as migrations e só troca o link `current` depois
-# que a aplicação responde — se algo falhar, a versão anterior continua no ar.
+# que a aplicação responde. Se a release nova subir e não responder, a anterior
+# é recolocada no ar automaticamente (ver `reverter_para_anterior`).
 
 set -euo pipefail
 
@@ -30,6 +31,55 @@ DEPLOY_PORT="$(awk -F= '$1=="DEPLOY_PORT"{sub(/^[^=]*=/,"");print;exit}' "$ENV_F
 
 compose() {
   docker compose -f docker-compose.yml -f docker-compose.prod.yml "$@"
+}
+
+# Release que está no ar ANTES deste deploy: o diretório para onde `current`
+# aponta e a tag gravada no .env. Lidas agora, antes de qualquer troca.
+RELEASE_ANTERIOR_DIR="$(readlink -f "$CURRENT_LINK" 2>/dev/null || true)"
+RELEASE_ANTERIOR_TAG="$(awk -F= '$1=="RELEASE_TAG"{sub(/^[^=]*=/,"");print;exit}' "$ENV_FILE" | tr -d '\r')"
+
+saude_ok() {
+  curl -fsS --max-time 5 "http://127.0.0.1:${DEPLOY_PORT}/api/health" >/dev/null 2>&1
+}
+
+# Chamado quando a release nova já substituiu os containers e não respondeu.
+# Sem isto, o site ficava com a versão quebrada no ar até um rollback manual.
+# Não desfaz migrations: elas precisam continuar compatíveis com a versão
+# anterior (ver DEPLOY.md). Sempre termina com erro, para o workflow falhar.
+reverter_para_anterior() {
+  if [ -z "$RELEASE_ANTERIOR_DIR" ] || [ ! -d "$RELEASE_ANTERIOR_DIR" ] \
+    || [ -z "$RELEASE_ANTERIOR_TAG" ] || [ "$RELEASE_ANTERIOR_TAG" = "$RELEASE_TAG" ]; then
+    echo "Não há release anterior registrada para recolocar no ar." >&2
+    exit 1
+  fi
+
+  echo "==> Recolocando no ar a release anterior ($RELEASE_ANTERIOR_TAG)" >&2
+  # A imagem anterior costuma estar no disco; o pull só cobre o caso de ela ter
+  # sido apagada. Falhar aqui não impede a tentativa com o que estiver local.
+  for servico in web admin realtime worker nginx; do
+    DOCKER_CONFIG="$GHCR_DOCKER_CONFIG" docker pull \
+      "ghcr.io/${GHCR_OWNER}/rapidinho-${servico}:${RELEASE_ANTERIOR_TAG}" >/dev/null 2>&1 || true
+  done
+
+  (
+    cd "$RELEASE_ANTERIOR_DIR"
+    RELEASE_TAG="$RELEASE_ANTERIOR_TAG" compose up -d --remove-orphans
+  ) || {
+    echo "::error::Falha ao recolocar a release anterior no ar." >&2
+    exit 1
+  }
+
+  for tentativa in $(seq 1 30); do
+    if saude_ok; then
+      echo "::error::A release $RELEASE_TAG não respondeu; a anterior ($RELEASE_ANTERIOR_TAG) voltou ao ar." >&2
+      exit 1
+    fi
+    sleep "${ESPERA_SAUDE:-4}"
+  done
+
+  echo "::error::Nem a release nova nem a anterior responderam. Verifique a VPS." >&2
+  RELEASE_TAG="$RELEASE_ANTERIOR_TAG" compose logs --tail=80 nginx web admin >&2 || true
+  exit 1
 }
 
 # Credencial do GHCR isolada numa pasta só desta aplicação.
@@ -93,19 +143,19 @@ compose up -d --remove-orphans
 echo "==> Verificando saúde na porta $DEPLOY_PORT"
 SAUDAVEL=0
 for tentativa in $(seq 1 30); do
-  if curl -fsS --max-time 5 "http://127.0.0.1:${DEPLOY_PORT}/api/health" >/dev/null 2>&1; then
+  if saude_ok; then
     echo "    Aplicação respondendo (tentativa $tentativa)"
     SAUDAVEL=1
     break
   fi
-  sleep 4
+  sleep "${ESPERA_SAUDE:-4}"
 done
 
 if [ "$SAUDAVEL" -ne 1 ]; then
   echo "A aplicação não respondeu em 120s. Logs recentes:" >&2
-  compose ps >&2
-  compose logs --tail=80 nginx web admin >&2
-  exit 1
+  compose ps >&2 || true
+  compose logs --tail=80 nginx web admin >&2 || true
+  reverter_para_anterior
 fi
 
 # Só agora a release vira a atual: até aqui um erro deixaria o link apontando
