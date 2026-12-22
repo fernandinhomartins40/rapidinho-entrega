@@ -1,0 +1,74 @@
+[
+  {
+    "file": "catupiry.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "max_content_radius": 369.09619342388237,
+    "coverage": 0.6437890184498413
+  },
+  {
+    "file": "cheddar.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "max_content_radius": 369.8986347636336,
+    "coverage": 0.6219863515351617
+  },
+  {
+    "file": "parmesao.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "max_content_radius": 369.8986347636336,
+    "coverage": 0.15775021216736226
+  },
+  {
+    "file": "provolone.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "max_content_radius": 369.80265007162944,
+    "coverage": 0.650941093039748
+  },
+  {
+    "file": "gorgonzola.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "max_content_radius": 369.4996617048519,
+    "coverage": 0.5548577606752154
+  },
+  {
+    "file": "calabresa.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "max_content_radius": 369.7188120720935,
+    "coverage": 0.5857772300824255
+  },
+  {
+    "file": "presunto.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "max_content_radius": 369.7688467137274,
+    "coverage": 0.5845030633479429
+  },
+  {
+    "file": "bacon.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "max_content_radius": 369.5429609666513,
+    "coverage": 0.5783972935582501
+  }
+]

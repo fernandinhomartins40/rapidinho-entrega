@@ -1,0 +1,82 @@
+[
+  {
+    "name": "frango-desfiado.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.314,
+    "transparent_gap_fraction": 0.395
+  },
+  {
+    "name": "pepperoni.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.287,
+    "transparent_gap_fraction": 0.3337
+  },
+  {
+    "name": "carne-seca.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.529,
+    "transparent_gap_fraction": 0.4348
+  },
+  {
+    "name": "lombo.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.424,
+    "transparent_gap_fraction": 0.5026
+  },
+  {
+    "name": "atum.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.623,
+    "transparent_gap_fraction": 0.4818
+  },
+  {
+    "name": "cebola.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.259,
+    "transparent_gap_fraction": 0.4975
+  },
+  {
+    "name": "tomate.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.481,
+    "transparent_gap_fraction": 0.4888
+  },
+  {
+    "name": "azeitona-preta.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.868,
+    "transparent_gap_fraction": 0.3292
+  }
+]

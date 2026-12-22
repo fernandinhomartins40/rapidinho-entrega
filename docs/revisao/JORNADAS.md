@@ -138,3 +138,45 @@ runtime e mede o antes/depois.
 6. **Primeira configuração da loja.** Horários, entrega, pagamentos e
    produtos estão em telas separadas. Avaliar um "primeiros passos" na visão
    geral com checklist do que falta para abrir.
+
+## Resultados da revisão de integração (2026-11-02)
+
+Servidor, não tela: o site do cliente será substituído pelo app nativo. Depois
+das 20h40 o dono proibiu navegador automatizado; a prova passou a ser HTTP em
+localhost (sessão por SQL, server action chamada direto), `tsx` sobre
+`packages/services/src/regras` com banco, Redis e Socket.io reais, e Vitest.
+Tudo que só se prova em tela fica **bloqueado** por essa ordem. Evidências em
+`docs/revisao/evidencias/fase2/<jornada>/` (`passos.jsonl` do Playwright antes
+da ordem, `http.jsonl` depois). Passos e campos não foram medidos: dependem de tela.
+
+| Jornada | Resultado | Fio provado | Achados |
+| ------- | --------- | ----------- | ------- |
+| C1 | falha | endereço gravado; checkout recusa | R3-014 |
+| C2 | ok (servidor) | pedido, itens com preço do banco, pagamento, `order:created` no canal da loja, lembrete na fila, carrinho apagado | R3-025 |
+| C3 | ok (servidor) | status no canal do pedido, WhatsApp fake a cada etapa, avaliação e média; resposta da loja vista pelo cliente (Playwright) | R3-024 |
+| C4 | falha | produto simples volta; pizza não | R3-016 |
+| C5 | falha | QR Pix da chave, confirmação "Recebi o Pix" | R3-026 |
+| C6 | ok no preço / falha no repetir | 54,00 = regra maior preço | R3-016 |
+| C7, L4 | bloqueada | regra de separação lida; execução parou com a ordem | — |
+| C8 | bloqueada | upload sem MinIO (R3-011) | — |
+| C9, C10, C14 | bloqueada | dependem de tela; C14 lido: admin lista `CityInterest` | — |
+| C11 | falha | resgate, devolução ao cancelar, recusas (outra loja, primeiro pedido) ok | R3-015, R3-019 |
+| C12 | ok (código) | pedido guarda snapshot do endereço | — |
+| C13 | ok | exclusão bloqueada com atividade; anonimiza e derruba sessões | — |
+| L2 | ok (servidor) | aceite com ETA de preparo, histórico, corrida aberta no "pronto" | R3-023, R3-024 |
+| L3 | ok (código) | cancelamento devolve estoque, cupom e corrida | — |
+| L5, L6, L13 | bloqueada / falha parcial | upload bloqueado; pacote de categoria e busca sem efeito | R3-020 |
+| L7 | ok (Playwright, antes da ordem) | loja pausada recusa no checkout e o carrinho fica | — |
+| L8 | falha | taxa por bairro só com dados do seed | R3-014, R3-017 |
+| L9 | ok (Playwright) | `replyText` gravado e lido no pedido | — |
+| L10, E3 | ok (servidor) / parcial | corrida avulsa aberta, 8 avisos a entregadores; não aparece sem recarregar | — |
+| L11 | falha | cupom criado; fim do dia em UTC | R3-019 |
+| L12 | bloqueada | depende de tela | R3-024 |
+| E1 | falha | aprovação lida | R3-018, R3-029 |
+| E2 | ok com ressalvas | disputa: um só leva (CONFLITO para o outro); offline aceita; cancelamento chega ao canal mas o painel não ouve | R3-022 |
+| E4 | falha | posição só pela API nova; sem ETA | R3-031 |
+| X1 | ok (servidor) | loja, cliente e entregador por socket real; nova corrida não chega sem recarregar | R3-021, R3-023, R3-024 |
+| X2 | ok | lembrete de 3 min ao staff pelo worker | — |
+| X3 | fora de escopo | sem pagamento online | — |
+| X4 | bloqueada (código: falha) | — | R3-021 |
+| X5 | não testado | parar o worker afetaria o outro revisor | — |

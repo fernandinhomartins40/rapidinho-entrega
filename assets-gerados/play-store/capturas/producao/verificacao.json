@@ -1,0 +1,248 @@
+[
+  {
+    "file": "captura-01.png",
+    "size": [
+      1080,
+      1920
+    ],
+    "mode": "RGB",
+    "bytes": 1294086,
+    "source_print": "C:\\FuseDev\\rapidinho-entrega\\assets-gerados\\prints\\01-inicio.png",
+    "source_print_sha256": "411760f1dc87f9f61e7a4a6aa17d63853ec21f1ff00e37520557fb7dddc39f23",
+    "screen_bounds": [
+      225,
+      462,
+      855,
+      1582
+    ],
+    "screen_size": [
+      630,
+      1120
+    ],
+    "screen_scale": 0.5833333333333334,
+    "aspect_ratio_preserved": true,
+    "screen_pixels_equal_to_proportional_resize": true,
+    "screenshot_cropped": false,
+    "screenshot_masked": false,
+    "generated_template_native_size": [
+      916,
+      1717
+    ],
+    "generated_art_scale": 1.1182294700058242,
+    "generated_art_edge_extension": [
+      28,
+      0
+    ],
+    "aperture": [
+      220,
+      397,
+      860,
+      1648
+    ]
+  },
+  {
+    "file": "captura-02.png",
+    "size": [
+      1080,
+      1920
+    ],
+    "mode": "RGB",
+    "bytes": 1107009,
+    "source_print": "C:\\FuseDev\\rapidinho-entrega\\assets-gerados\\prints\\02-lojas.png",
+    "source_print_sha256": "54d837d67cf811773bc3ba5ea3d4c5fff8886d2048f8a5d50d7eaae70440aab0",
+    "screen_bounds": [
+      224,
+      463,
+      854,
+      1583
+    ],
+    "screen_size": [
+      630,
+      1120
+    ],
+    "screen_scale": 0.5833333333333334,
+    "aspect_ratio_preserved": true,
+    "screen_pixels_equal_to_proportional_resize": true,
+    "screenshot_cropped": false,
+    "screenshot_masked": false,
+    "generated_template_native_size": [
+      916,
+      1717
+    ],
+    "generated_art_scale": 1.1182294700058242,
+    "generated_art_edge_extension": [
+      28,
+      0
+    ],
+    "aperture": [
+      220,
+      398,
+      859,
+      1648
+    ]
+  },
+  {
+    "file": "captura-03.png",
+    "size": [
+      1080,
+      1920
+    ],
+    "mode": "RGB",
+    "bytes": 952343,
+    "source_print": "C:\\FuseDev\\rapidinho-entrega\\assets-gerados\\prints\\03-produto.png",
+    "source_print_sha256": "bf87211e777c38e6b3cccdce437b16b755f46f55b516b57c42b4ea432e32eb0a",
+    "screen_bounds": [
+      225,
+      463,
+      855,
+      1583
+    ],
+    "screen_size": [
+      630,
+      1120
+    ],
+    "screen_scale": 0.5833333333333334,
+    "aspect_ratio_preserved": true,
+    "screen_pixels_equal_to_proportional_resize": true,
+    "screenshot_cropped": false,
+    "screenshot_masked": false,
+    "generated_template_native_size": [
+      916,
+      1717
+    ],
+    "generated_art_scale": 1.1182294700058242,
+    "generated_art_edge_extension": [
+      28,
+      0
+    ],
+    "aperture": [
+      221,
+      399,
+      859,
+      1647
+    ]
+  },
+  {
+    "file": "captura-04.png",
+    "size": [
+      1080,
+      1920
+    ],
+    "mode": "RGB",
+    "bytes": 901578,
+    "source_print": "C:\\FuseDev\\rapidinho-entrega\\assets-gerados\\prints\\04-sacola.png",
+    "source_print_sha256": "ec79decc002e22b178d789a5f4c31f8023a9ce561e40fa0aa81f27103672877b",
+    "screen_bounds": [
+      225,
+      462,
+      855,
+      1582
+    ],
+    "screen_size": [
+      630,
+      1120
+    ],
+    "screen_scale": 0.5833333333333334,
+    "aspect_ratio_preserved": true,
+    "screen_pixels_equal_to_proportional_resize": true,
+    "screenshot_cropped": false,
+    "screenshot_masked": false,
+    "generated_template_native_size": [
+      916,
+      1717
+    ],
+    "generated_art_scale": 1.1182294700058242,
+    "generated_art_edge_extension": [
+      28,
+      0
+    ],
+    "aperture": [
+      221,
+      398,
+      859,
+      1647
+    ]
+  },
+  {
+    "file": "captura-05.png",
+    "size": [
+      1080,
+      1920
+    ],
+    "mode": "RGB",
+    "bytes": 1061541,
+    "source_print": "C:\\FuseDev\\rapidinho-entrega\\assets-gerados\\prints\\05-lista.png",
+    "source_print_sha256": "169b82828e976a2670618c5da73177cce9a924a5d3a47825e95f091d4fdb9f7c",
+    "screen_bounds": [
+      224,
+      463,
+      854,
+      1583
+    ],
+    "screen_size": [
+      630,
+      1120
+    ],
+    "screen_scale": 0.5833333333333334,
+    "aspect_ratio_preserved": true,
+    "screen_pixels_equal_to_proportional_resize": true,
+    "screenshot_cropped": false,
+    "screenshot_masked": false,
+    "generated_template_native_size": [
+      916,
+      1717
+    ],
+    "generated_art_scale": 1.1182294700058242,
+    "generated_art_edge_extension": [
+      28,
+      0
+    ],
+    "aperture": [
+      220,
+      399,
+      859,
+      1648
+    ]
+  },
+  {
+    "file": "captura-06.png",
+    "size": [
+      1080,
+      1920
+    ],
+    "mode": "RGB",
+    "bytes": 1029594,
+    "source_print": "C:\\FuseDev\\rapidinho-entrega\\assets-gerados\\prints\\06-loja.png",
+    "source_print_sha256": "915e1c3617153a304bf29a049ba83910e71b82496c0a58dc3258b2d828a150e7",
+    "screen_bounds": [
+      225,
+      461,
+      855,
+      1581
+    ],
+    "screen_size": [
+      630,
+      1120
+    ],
+    "screen_scale": 0.5833333333333334,
+    "aspect_ratio_preserved": true,
+    "screen_pixels_equal_to_proportional_resize": true,
+    "screenshot_cropped": false,
+    "screenshot_masked": false,
+    "generated_template_native_size": [
+      916,
+      1717
+    ],
+    "generated_art_scale": 1.1182294700058242,
+    "generated_art_edge_extension": [
+      28,
+      0
+    ],
+    "aperture": [
+      220,
+      396,
+      861,
+      1646
+    ]
+  }
+]

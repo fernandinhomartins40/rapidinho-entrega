@@ -1,0 +1,82 @@
+[
+  {
+    "name": "rucula.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.012,
+    "coverage": 0.3016
+  },
+  {
+    "name": "manjericao.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 368.648,
+    "coverage": 0.2256
+  },
+  {
+    "name": "oregano.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.32,
+    "coverage": 0.0391
+  },
+  {
+    "name": "tomate-seco.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 368.978,
+    "coverage": 0.6188
+  },
+  {
+    "name": "morango.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 368.582,
+    "coverage": 0.5698
+  },
+  {
+    "name": "banana-canela.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 368.982,
+    "coverage": 0.571
+  },
+  {
+    "name": "leite-condensado.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 368.982,
+    "coverage": 0.1745
+  },
+  {
+    "name": "confeti.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.121,
+    "coverage": 0.1576
+  }
+]

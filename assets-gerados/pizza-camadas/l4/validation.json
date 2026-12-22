@@ -1,0 +1,82 @@
+[
+  {
+    "name": "azeitona-verde.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.6281915655244,
+    "transparent_gap_fraction": 0.37949010079402906
+  },
+  {
+    "name": "milho.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.4996617048519,
+    "transparent_gap_fraction": 0.41982398828138623
+  },
+  {
+    "name": "ervilha.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.67282832255876,
+    "transparent_gap_fraction": 0.47608495994977734
+  },
+  {
+    "name": "palmito.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.52943049234926,
+    "transparent_gap_fraction": 0.41405768627131845
+  },
+  {
+    "name": "pimentao.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.68770604389863,
+    "transparent_gap_fraction": 0.3745678179894672
+  },
+  {
+    "name": "champignon.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.70934529708603,
+    "transparent_gap_fraction": 0.36657172419405465
+  },
+  {
+    "name": "brocolis.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.8175225702536,
+    "transparent_gap_fraction": 0.3686527081855912
+  },
+  {
+    "name": "ovo.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "max_content_radius": 369.655244788979,
+    "transparent_gap_fraction": 0.3769324668379506
+  }
+]

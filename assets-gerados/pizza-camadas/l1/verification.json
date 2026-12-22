@@ -1,0 +1,90 @@
+[
+  {
+    "name": "massa-tradicional.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "kind": "BASE",
+    "max_content_radius": 440.0,
+    "min_content_radius": 0.0
+  },
+  {
+    "name": "massa-fina.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "kind": "BASE",
+    "max_content_radius": 440.0,
+    "min_content_radius": 0.0
+  },
+  {
+    "name": "borda-catupiry.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "kind": "BORDA",
+    "max_content_radius": 440.0,
+    "min_content_radius": 380.0
+  },
+  {
+    "name": "borda-cheddar.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "kind": "BORDA",
+    "max_content_radius": 440.0,
+    "min_content_radius": 380.0
+  },
+  {
+    "name": "borda-chocolate.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "kind": "BORDA",
+    "max_content_radius": 440.0,
+    "min_content_radius": 380.0
+  },
+  {
+    "name": "molho-tomate.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "kind": "COBERTURA",
+    "max_content_radius": 382.3414704161713,
+    "min_content_radius": 0.0
+  },
+  {
+    "name": "chocolate.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "kind": "COBERTURA",
+    "max_content_radius": 382.3414704161713,
+    "min_content_radius": 0.0
+  },
+  {
+    "name": "mussarela.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "kind": "COBERTURA",
+    "max_content_radius": 382.3414704161713,
+    "min_content_radius": 0.0
+  }
+]
