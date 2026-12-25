@@ -4,6 +4,7 @@ import { recordAudit } from '@rapidinho/database';
 import { capturarErro, clientIpFromHeaders } from '@rapidinho/services';
 import { ZodError } from 'zod';
 import type { ActionResult } from './action-state';
+import { atorDoPainel } from './ator-do-painel';
 
 /**
  * Base das Server Actions do painel da plataforma.
@@ -31,10 +32,11 @@ export interface AuditContext {
 export async function runAdminAction(
   handler: (user: CurrentUser) => Promise<{ result: ActionResult; audit?: AuditContext }>,
 ): Promise<ActionResult> {
+  const painel = atorDoPainel();
   let user: CurrentUser;
 
   try {
-    user = await requireAdmin();
+    user = painel?.usuario ?? (await requireAdmin());
   } catch (error) {
     if (error instanceof AuthorizationError) {
       return { ok: false, message: error.message };
@@ -55,7 +57,7 @@ export async function runAdminAction(
         before: audit.before,
         after: audit.after,
         ipAddress: clientIpFromHeaders(requestHeaders),
-        userAgent: requestHeaders.get('user-agent'),
+        userAgent: painel ? `Fuse Control (${painel.quem})` : requestHeaders.get('user-agent'),
       });
     }
 

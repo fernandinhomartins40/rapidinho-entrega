@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
 import { AUDIT_ACTIONS, prisma, recordAudit, type Prisma } from '@rapidinho/database';
+import { comoPainel } from './ator-do-painel';
 
 /**
  * Conector Fuse Admin v1 (/api/fuse-admin/v1), para o super painel Fuse Control.
@@ -20,7 +21,7 @@ const DIA_MS = 86_400_000;
 /** Aparece no painel, mas nunca é derrubado por uma ação remota. */
 const EQUIPE_DA_PLATAFORMA = ['ADMIN', 'SUPER_ADMIN'] as const;
 
-class ErroConector extends Error {
+export class ErroConector extends Error {
   constructor(
     readonly status: number,
     mensagem: string,
@@ -310,6 +311,17 @@ async function agir(id: string, corpo: string) {
   return { ok: true, user: paraUsuario(depois) };
 }
 
+/** Funções do painel da plataforma, só para o Fuse Control. */
+async function interno(metodo: string, url: URL, corpo: string, quem: string) {
+  const { rotearInterno } = await import('./fuse-admin-interno');
+  const rota = url.pathname.slice((PREFIXO_API + PREFIXO + '/internal').length);
+  const feito = await comoPainel(quem, () =>
+    rotearInterno(metodo, rota, Object.fromEntries(url.searchParams), corpo),
+  );
+  if (!feito) throw new ErroConector(503, 'Nenhum super admin ativo neste app');
+  return feito.valor;
+}
+
 async function rotear(metodo: string, url: URL, corpo: string): Promise<unknown> {
   const rota = url.pathname.slice((PREFIXO_API + PREFIXO).length + 1).split('/');
   const query = Object.fromEntries(url.searchParams);
@@ -319,7 +331,7 @@ async function rotear(metodo: string, url: URL, corpo: string): Promise<unknown>
     return {
       version: '1',
       app: 'rapidinho',
-      features: ['health', 'metrics', 'users', 'actions', 'pending', 'billing'],
+      features: ['health', 'metrics', 'users', 'actions', 'pending', 'billing', 'internal'],
     };
   }
   if (caminho === 'GET health') return saude();
@@ -360,6 +372,10 @@ export async function atenderFuseAdmin(request: Request): Promise<Response> {
     const caminho = url.pathname.slice(PREFIXO_API.length) + url.search;
     conferirAssinatura(chave, request, caminho, corpo);
 
+    if (url.pathname.startsWith(`${PREFIXO_API}${PREFIXO}/internal/`)) {
+      const quem = (request.headers.get('x-fuse-actor') ?? '').slice(0, 200) || 'sem nome';
+      return Response.json(await interno(request.method, url, corpo, quem));
+    }
     return Response.json(await rotear(request.method, url, corpo));
   } catch (erro) {
     if (erro instanceof ErroConector) {
