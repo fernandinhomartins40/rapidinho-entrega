@@ -104,6 +104,12 @@ export async function excluirConta(userId: string): Promise<Resultado> {
       },
     });
 
+    // Sem a origem do anúncio, a loja nunca mais entra na medição.
+    await tx.store.updateMany({
+      where: { staff: { some: { userId, role: 'OWNER' } } },
+      data: { adFbc: null, adCampaign: null },
+    });
+
     await tx.dataRequest.create({
       data: { userId, type: 'DELETION', status: 'COMPLETED', completedAt: new Date() },
     });
@@ -161,6 +167,10 @@ export async function reunirDadosDoTitular(userId: string): Promise<string | nul
       reviews: { select: { rating: true, comment: true, createdAt: true } },
       consents: { select: { kind: true, version: true, granted: true, createdAt: true } },
       pushDevices: { select: { platform: true, createdAt: true } },
+      storeStaff: {
+        where: { role: 'OWNER' },
+        select: { store: { select: { name: true, adFbc: true, adCampaign: true } } },
+      },
     },
   });
 

@@ -20,8 +20,13 @@ export default function PrivacidadePage() {
     <main className="mx-auto max-w-2xl px-5 py-8">
       <h1 className="text-3xl font-bold tracking-tight">Política de privacidade</h1>
       <p className="text-muted-foreground mt-2">
-        Última atualização: novembro de 2026. Vale para o site e para o app {APP_NAME} no Android.
-        Em resumo: usamos seus dados para o seu pedido chegar, e nada além disso.
+        Última atualização: 29 de dezembro de 2026. Vale para o site e para o app {APP_NAME}. Em
+        resumo: se você é cliente, usamos seus dados para o seu pedido chegar, e nada além disso. Se
+        você cadastra uma loja, veja também{' '}
+        <a href="#lojistas" className="underline">
+          a parte dos lojistas
+        </a>
+        .
       </p>
 
       <div className="mt-8 space-y-6 leading-relaxed">
@@ -82,6 +87,38 @@ export default function PrivacidadePage() {
           </p>
         </section>
 
+        <section id="lojistas">
+          <h2 className="text-xl font-bold">Se você cadastra uma loja</h2>
+          <p className="mt-2">
+            Pedimos nome da loja, CPF ou CNPJ, seu nome, telefone, e-mail, senha e endereço, para
+            criar a loja, analisar o cadastro, dar acesso ao painel e cobrar a mensalidade (art. 7º,
+            V da LGPD).
+          </p>
+          <p className="mt-2">
+            <strong>Medição dos nossos anúncios.</strong> Se você chegou ao site por um anúncio
+            nosso, o link traz o código do anúncio e da campanha. Ele fica guardado no seu navegador
+            por até 28 dias e só é enviado para nós se você cadastrar uma loja. Nesse caso,
+            informamos à Meta (Facebook e Instagram), pelo sistema de campanhas da Fuse Agência, que
+            houve o cadastro e, depois, a primeira mensalidade paga: e-mail e telefone da loja (que
+            vão cifrados para a Meta), um número interno da loja, o código do anúncio, a data e o
+            valor pago. Serve para saber quais anúncios trazem lojistas (legítimo interesse, art.
+            7º, IX).
+          </p>
+          <p className="mt-2">
+            Isso vale só para lojas cadastradas pelo site a partir de 29 de dezembro de 2026 por
+            quem veio de um anúncio nosso. Nunca enviamos CPF ou CNPJ, endereço, produtos nem vendas
+            da loja. Para se opor, escreva para{' '}
+            <a href="mailto:privacidade@rapidinhoentrega.com.br" className="underline">
+              privacidade@rapidinhoentrega.com.br
+            </a>
+            .
+          </p>
+          <p className="mt-2">
+            Dados de clientes, pedidos, receitas médicas e entregadores{' '}
+            <strong>nunca são usados para anúncio</strong>.
+          </p>
+        </section>
+
         <section>
           <h2 className="text-xl font-bold">Pagamento</h2>
           <p className="mt-2">
@@ -103,8 +140,15 @@ export default function PrivacidadePage() {
             33 da LGPD.
           </p>
           <p className="mt-2">
-            Não vendemos seus dados. Não os usamos para anúncio de terceiros. Não há anúncios no
-            app.
+            Para medir nossos anúncios, a Meta recebe os dados de lojistas descritos em{' '}
+            <a href="#lojistas" className="underline">
+              Se você cadastra uma loja
+            </a>
+            , e só eles.
+          </p>
+          <p className="mt-2">
+            Não vendemos seus dados. Não os usamos para anúncio de terceiros. O app não envia dados
+            para medir anúncios.
           </p>
         </section>
 
@@ -142,7 +186,9 @@ export default function PrivacidadePage() {
           <h2 className="text-xl font-bold">Cookies</h2>
           <p className="mt-2">
             No site, usamos um cookie para manter você conectado e outro para lembrar sua cidade.
-            Não há cookie de rastreamento nem pixel de rede social.
+            Não há cookie de rastreamento nem pixel de rede social. Se você chegou por um anúncio
+            nosso, o navegador guarda o código dele por até 28 dias, como explicado na parte dos
+            lojistas.
           </p>
         </section>
 

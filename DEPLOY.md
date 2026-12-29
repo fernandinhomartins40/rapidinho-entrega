@@ -11,12 +11,15 @@ A aplicação é executada na VPS `72.60.10.108`. O GitHub Actions compila as im
    | `VPS_PASSWORD`      | Sim         | Acesso SSH à VPS                   |
    | `SUPER_ADMIN_PHONE` | Sim         | Telefone do primeiro administrador |
    | `SENTRY_DSN`        | Não         | Monitoramento de erros             |
+   | `SALES_PANEL_KEY`   | Não         | Medição dos anúncios para lojistas |
 
    Não há token do GHCR para configurar: o job de deploy baixa as imagens com o `GITHUB_TOKEN` do próprio job (`packages: read`), que expira quando ele termina.
 
 2. Os pacotes ficam em `ghcr.io/<owner>/rapidinho-{web,admin,realtime,worker,migrate,nginx}`, vinculados a este repositório pelos builds.
 
 3. Configure DNS para `rapidinhoentrega.com.br`, `www.rapidinhoentrega.com.br` e `painel.rapidinhoentrega.com.br` apontando para a VPS.
+
+A medição (`packages/services/src/painel-de-vendas.ts`) só envia loja com `adFbc` ou `adCampaign`. Para atender um lojista que pedir para sair: `update stores set "adFbc" = null, "adCampaign" = null where id = '...'`.
 
 ## Pipeline
 

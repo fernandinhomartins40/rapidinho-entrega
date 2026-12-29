@@ -30,3 +30,4 @@ export * from './notifications/campaign';
 export * from './payments/mercadopago';
 export * from './sms-gateway';
 export * from './ajustes';
+export * from './painel-de-vendas';

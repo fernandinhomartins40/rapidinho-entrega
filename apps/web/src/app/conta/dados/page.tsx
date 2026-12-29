@@ -38,7 +38,7 @@ export default async function DadosPage() {
             foi comprado e quanto custou.
           </p>
           <p>
-            Não vendemos seus dados nem os usamos para anúncio de terceiros.{' '}
+            Não vendemos seus dados. Dados de cliente e de pedido nunca são usados para anúncio.{' '}
             <Link href="/privacidade" className="underline">
               Política completa
             </Link>

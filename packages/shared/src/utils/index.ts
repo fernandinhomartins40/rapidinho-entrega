@@ -7,3 +7,4 @@ export * from './calendario';
 export * from './sms-reverso';
 export * from './app-nativo';
 export * from './destino';
+export * from './origem-do-anuncio';

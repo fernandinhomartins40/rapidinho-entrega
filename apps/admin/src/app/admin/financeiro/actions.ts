@@ -1,7 +1,9 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { after } from 'next/server';
 import { prisma } from '@rapidinho/database';
+import { avisarPainelDeVendas } from '@rapidinho/services';
 import { cuidSchema } from '@rapidinho/shared';
 import type { ActionResult } from '@/lib/action-state';
 import { runAdminAction } from '@/lib/admin-action';
@@ -23,6 +25,8 @@ export async function marcarFaturaComoPaga(faturaId: unknown): Promise<ActionRes
         id: true,
         status: true,
         storeId: true,
+        amountCents: true,
+        commissionCents: true,
         store: { select: { name: true, suspendedForNonPaymentAt: true } },
       },
     });
@@ -52,6 +56,15 @@ export async function marcarFaturaComoPaga(faturaId: unknown): Promise<ActionRes
 
     if (reativada === null) {
       return { result: { ok: false, message: 'Esta fatura já foi baixada.' } };
+    }
+
+    // Só a primeira mensalidade paga conta como venda; renovação não.
+    const pagas = await prisma.planInvoice.count({
+      where: { storeId: fatura.storeId, status: 'PAID' },
+    });
+    if (pagas === 1) {
+      const valor = fatura.amountCents + fatura.commissionCents;
+      after(() => avisarPainelDeVendas('compra', fatura.storeId, valor));
     }
 
     revalidatePath('/admin/financeiro');

@@ -695,6 +695,11 @@ model Store {
   sellsAtCounterPrice Boolean   @default(false)
   counterPriceSince   DateTime?
 
+  /// Anúncio nosso que trouxe o lojista ao cadastro do site. Só loja com um
+  /// destes preenchido entra na medição de anúncios (painel-de-vendas.ts).
+  adFbc      String?
+  adCampaign String?
+
   @@index([cityId, status])
   @@index([categoryId])
   @@index([status])

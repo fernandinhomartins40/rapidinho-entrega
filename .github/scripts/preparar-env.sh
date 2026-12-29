@@ -157,6 +157,12 @@ if [ -n "${SMSDEV_API_KEY:-}" ]; then
   gravar_env "OTP_PROVIDER" "sms"
 fi
 
+# Painel de campanhas da Fuse Agência: cadastro e primeira mensalidade de
+# lojista que veio de anúncio. Sem a chave, nada é enviado.
+if [ -n "${SALES_PANEL_KEY:-}" ]; then
+  gravar_env "SALES_PANEL_KEY" "$SALES_PANEL_KEY"
+fi
+
 # Login por SMS do app nativo (Firebase Phone Auth). O id do projeto não é
 # segredo: o servidor só confere a assinatura do idToken com as chaves públicas
 # do Google. Sem ele, /api/app/v1/auth/firebase responde FIREBASE_DESLIGADO.

@@ -2,6 +2,7 @@
 
 import { startTransition, useActionState } from 'react';
 import Link from 'next/link';
+import { lerOrigemDoAnuncio } from '@rapidinho/shared';
 import { Button, Card, CardContent, Input, Label } from '@rapidinho/ui';
 import { cadastrarLoja } from './actions';
 import { ACTION_IDLE } from '@/lib/action-state';
@@ -35,6 +36,9 @@ export function FormularioDeCadastro({
       onSubmit={(evento) => {
         evento.preventDefault();
         const dados = new FormData(evento.currentTarget);
+        const origem = lerOrigemDoAnuncio();
+        if (origem.fbc) dados.set('fbc', origem.fbc);
+        if (origem.campanha) dados.set('campanha', origem.campanha);
         startTransition(() => acao(dados));
       }}
       className="mt-6 space-y-4"
@@ -211,7 +215,15 @@ export function FormularioDeCadastro({
       </Button>
 
       <p className="text-muted-foreground text-sm leading-relaxed">
-        Ao enviar você aceita os termos de uso e a política de privacidade da plataforma.
+        Ao enviar você aceita os{' '}
+        <Link href="/termos" target="_blank" className="underline">
+          termos de uso
+        </Link>{' '}
+        e a{' '}
+        <Link href="/privacidade" target="_blank" className="underline">
+          política de privacidade
+        </Link>{' '}
+        da plataforma.
       </p>
     </form>
   );

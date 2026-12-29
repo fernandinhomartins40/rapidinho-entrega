@@ -245,6 +245,10 @@ describe('exclusão da conta', () => {
       customerName: 'Cliente excluído',
       customerPhone: '',
     });
+    expect(prisma.store!.updateMany).toHaveBeenCalledWith({
+      where: { staff: { some: { userId: 'u1', role: 'OWNER' } } },
+      data: { adFbc: null, adCampaign: null },
+    });
   });
 });
 

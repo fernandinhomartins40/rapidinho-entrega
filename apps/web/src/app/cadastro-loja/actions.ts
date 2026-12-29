@@ -1,8 +1,9 @@
 'use server';
 
+import { after } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@rapidinho/database';
-import { notificarUsuario } from '@rapidinho/services';
+import { avisarPainelDeVendas, notificarUsuario } from '@rapidinho/services';
 import { COMISSAO_HABILITADA, isValidDocument, normalizePhoneBR, slugify } from '@rapidinho/shared';
 import { gerarHashDeSenha } from '@rapidinho/shared/senha';
 import { runAction, type ActionResult } from '@/lib/action';
@@ -38,6 +39,14 @@ const cadastroSchema = z.object({
   bairro: z.string().min(2, 'Informe o bairro'),
   referencia: z.string().max(200).optional(),
   codigo: z.string().trim().default(''),
+  // Origem do anúncio: valor estranho é descartado, nunca barra o cadastro.
+  fbc: z
+    .string()
+    .max(300)
+    .regex(/^fb\.1\.\d+\.\S+$/)
+    .optional()
+    .catch(undefined),
+  campanha: z.string().max(60).optional().catch(undefined),
 });
 
 /** Slug único: o nome da loja pode repetir entre cidades. */
@@ -183,6 +192,8 @@ export async function cadastrarLoja(
           phone: telefone,
           whatsapp: telefone,
           email: dados.email,
+          adFbc: dados.fbc,
+          adCampaign: dados.campanha,
           street: dados.rua,
           number: dados.numero || null,
           neighborhood: dados.bairro,
@@ -212,6 +223,9 @@ export async function cadastrarLoja(
 
       return { loja: criada, usuario };
     });
+
+    // Depois da resposta: o painel fora do ar não segura o cadastro.
+    after(() => avisarPainelDeVendas('cadastro', loja.id));
 
     await notificarUsuario({
       userId: usuario.id,

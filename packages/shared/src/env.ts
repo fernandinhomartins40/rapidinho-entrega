@@ -89,6 +89,14 @@ const serverEnvSchema = z.object({
       .optional(),
   ),
 
+  /// Painel de campanhas da Fuse Agência (cadastros e primeiras mensalidades de
+  /// lojistas que vieram de anúncio). Sem a chave, nada é enviado.
+  SALES_PANEL_KEY: z.preprocess(vazioComoAusente, z.string().optional()),
+  SALES_PANEL_URL: z.preprocess(
+    vazioComoAusente,
+    z.string().url().default('https://painel.fuseagencia.com.br/campanhas/api/vendas/evento'),
+  ),
+
   SENTRY_DSN: z.string().optional(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
 });

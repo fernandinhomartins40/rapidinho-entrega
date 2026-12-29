@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import { APP_NAME } from '@rapidinho/shared';
 import './globals.css';
 import { RegistroDoServiceWorker } from '@/components/app/registro-do-sw';
+import { OrigemDoAnuncio } from '@/components/app/origem-do-anuncio';
 import { ConviteDeInstalacao } from '@/components/app/convite-de-instalacao';
 
 /**
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-background min-h-dvh font-sans antialiased">
         {children}
         <RegistroDoServiceWorker />
+        <OrigemDoAnuncio />
         <ConviteDeInstalacao />
       </body>
     </html>
